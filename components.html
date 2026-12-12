@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Team Hover: Components</title>
+  <title>Music-Reactive LED Strip: Components</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,18 +12,50 @@
 
 <h1>Components</h1>
 
-<h2>Potentiometer angle sensor</h2>
+<h2>Raspberry Pi Pico running CircuitPython</h2>
 
-<p>A potentiometer at the pivot measures the arm's angle. The Pico reads it on pin GP26 as a number from 0 to 65535. We recorded the reading with the arm at 0 and at 90 degrees, and convert between the two. To test it, we held the arm at -60, 0, and 60 degrees and checked the angle printed in Thonny.</p>
+<p>The Pico is the brain of the project. We installed CircuitPython on it, which lets us write the program in Python and save it as <code>code.py</code>; the Pico runs it as soon as it gets power. The microphone needs CircuitPython 10.3 or newer, and the LED strip uses the <code>neopixel</code> library from the CircuitPython library bundle.</p>
 
-<img src="media/pot-mount.jpg" alt="The stand clamped under a lab bench with the arm hanging free." width="300">
-<img src="media/pot-wire-signal.jpg" alt="A jumper from the potentiometer's center pin to GP26." width="300">
+<table>
+  <tr><th>From</th><th>To on the Pico</th></tr>
+  <tr><td>Mic 3V / GND</td><td>3V3(OUT) / GND</td></tr>
+  <tr><td>Mic BCLK</td><td>GP10</td></tr>
+  <tr><td>Mic LRCL (word select)</td><td>GP11</td></tr>
+  <tr><td>Mic DOUT</td><td>GP12</td></tr>
+  <tr><td>Mic SEL</td><td>GND</td></tr>
+  <tr><td>Strip red / black</td><td>VBUS (5V) / GND</td></tr>
+  <tr><td>Strip white (data)</td><td>GP15</td></tr>
+</table>
 
-<h2>Transistor switch</h2>
+<!-- <img src="media/wiring.jpg" alt="The Pico on a breadboard with the mic and strip wired up." width="400"> -->
 
-<p>The motor needs more current than a Pico pin can supply, so a transistor switches it on and off for the Pico. We tested the transistor on an LED first: the LED blinks once a second, driven only through the transistor.</p>
+<h2>I2S MEMS microphone (Adafruit ICS-43434)</h2>
 
-<img src="media/transistor-step3-led.jpg" alt="The transistor test circuit, with the LED between the emitter and the negative rail." width="400">
+<p>A tiny digital microphone. Instead of a voltage, it sends the sound wave to the Pico as numbers, 16,000 times a second. Every 16 ms our code takes 256 of these numbers and works out how far the wave swings from its resting value on average. A bigger swing means louder sound. To test it we ran <a href="code/test_mic.py">test_mic.py</a>, which prints that loudness to Thonny's plotter, then clapped and talked near the mic.</p>
+
+<!-- EDIT THIS: say what you saw, e.g. "It read about __ in a quiet room and jumped to __ when we clapped." -->
+<p>[Fill in: what the readings were in a quiet room and when you clapped.]</p>
+
+<!-- <img src="media/mic-plotter.png" alt="Thonny plotter showing spikes when we clapped." width="400"> -->
+
+<h2>30-LED NeoPixel strip</h2>
+
+<p>A one-metre strip of 30 RGB LEDs. Each LED has its own tiny chip, so one data wire lets the Pico set every LED to any colour. We kept brightness at 25% so the strip draws little enough current to run from the Pico's USB power. To test it we ran <a href="code/test_strip.py">test_strip.py</a>, which lights the LEDs one by one up the strip and then turns the whole strip red, green and blue.</p>
+
+<!-- <video src="media/strip-test.mp4" controls width="560"></video> -->
+
+<h2>The code</h2>
+
+<p>The program is split into four classes: <code>Microphone</code> measures loudness, <code>LevelMeter</code> smooths it and adjusts to how loud the song is, <code>BeatDetector</code> spots sudden jumps, and <code>Visualizer</code> draws on the strip. The main loop ties them together:</p>
+
+<pre><code>while True:
+    raw = mic.level()
+    if beats.check(raw, meter.average):
+        strip.beat()
+    fraction = meter.update(raw)
+    strip.show(fraction)</code></pre>
+
+<p>A beat counts when the loudness jumps to more than 1.6 times its recent average, with at least 0.15 s between beats so one drum hit doesn't trigger several flashes. Full code: <a href="code/code.py">code.py</a>.</p>
 
 </body>
 </html>
