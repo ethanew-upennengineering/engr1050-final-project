@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Team Hover: Final demo</title>
+  <title>Music-Reactive LED Strip: Final demo</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,9 +12,12 @@
 
 <h1>Final demo</h1>
 
-<p>When the program starts, the Pico reads the arm's angle about 20 times a second and sets the fan's power in proportion to how far the arm is from 45 degrees. Success looks like the arm rising on its own and staying near 45 degrees with nobody touching it.</p>
+<p>When the Pico powers up, a green-to-red wipe runs up the strip to show every LED works. Then it listens continuously. The louder the music, the more LEDs light, green at the bottom through yellow to red at the top. The bar adjusts itself to the song, so quiet and loud songs both use the whole strip. On a sudden jump in volume, such as a drum hit, the strip flashes the next colour in a cycle (red, blue, purple, cyan, orange, white) and fades back. Everything is mounted on a small cardboard stand for a desk.</p>
 
-<!-- To add a video, upload the .mp4 to the media folder and put its name in src.
+<!-- EDIT THIS: describe what happened when you played music. Include anything that didn't fully work. -->
+<p>[Fill in: what happened when you played a song, e.g. how well the flashes matched the beat.]</p>
+
+<!-- Upload the video to the media folder (under 25 MB) and put its name in src.
      Or upload it to YouTube as Unlisted, click Share, then Embed, and paste that code here instead. -->
 <video src="media/final-demo.mp4" controls width="560"></video>
 
