@@ -3,24 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Team Hover</title>
+  <title>Music-Reactive LED Strip</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <p><a href="index.html">Overview</a> | <a href="components.html">Components</a> | <a href="demo.html">Final demo</a></p>
 
-<h1>Team Hover</h1>
+<h1>Music-Reactive LED Strip</h1>
 
-<p>We put a small fan on the end of a pivoting arm and programmed a Raspberry Pi Pico to hold the arm at an angle we choose.</p>
+<p>We built a desktop light display that listens to music through a microphone and uses a Raspberry Pi Pico to light up a 30-LED strip in time with it.</p>
 
 <ul>
-  <li><b>Goal:</b> make the arm lift itself to 45 degrees and hover there.</li>
-  <li><b>What we achieved:</b> the arm lifts itself and hovers a few degrees below 45 degrees.</li>
+  <li><b>Goal:</b> light up more LEDs as the music gets louder, and flash a new colour whenever the sound suddenly jumps, like on a drum hit.</li>
+  <!-- EDIT THIS: write what actually happened in your own words. Be honest about anything that only partly worked. -->
+  <li><b>What we achieved:</b> [Fill in: e.g. "The bar follows the volume of a song and flashes on most drum hits, mounted on a cardboard stand."]</li>
 </ul>
 
-<!-- To add a photo, upload it to the media folder and put its name in src. -->
-<img src="media/rig.jpg" alt="The end of the arm, with a small motor and a red propeller." width="470">
+<!-- Upload a photo of the finished display to the media folder, then delete these comment markers. -->
+<!-- <img src="media/display.jpg" alt="The finished cardboard display with the LED strip lit up." width="470"> -->
+
+<p>Code: <a href="code/code.py">code.py</a> (runs on the Pico), plus the tests <a href="code/test_mic.py">test_mic.py</a> and <a href="code/test_strip.py">test_strip.py</a>.</p>
 
 </body>
 </html>
