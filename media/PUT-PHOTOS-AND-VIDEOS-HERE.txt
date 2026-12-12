@@ -1,0 +1,7 @@
+Upload your photos and videos to this folder, then delete this file.
+Names the pages expect (rename yours to match, or change the src in the HTML):
+  display.jpg      - index.html, finished display
+  wiring.jpg       - components.html, Pico wiring
+  mic-plotter.png  - components.html, Thonny plotter screenshot
+  strip-test.mp4   - components.html, test_strip.py running
+  final-demo.mp4   - demo.html, the strip reacting to music (under 25 MB, or use YouTube)
