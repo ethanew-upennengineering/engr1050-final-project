@@ -10,3 +10,6 @@ img, video {
   max-width: 100%;
   height: auto;
 }
+
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 4px 10px; text-align: left; }
