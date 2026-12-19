@@ -1,25 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Music-Reactive LED Strip: Final demo</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BeatBar: Final Demo</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<p><a href="index.html">Overview</a> | <a href="components.html">Components</a> | <a href="demo.html">Final demo</a></p>
-
+<nav><a href="index.html">Overview</a> | <a href="components.html">Components</a> | <a href="demo.html">Final demo</a></nav>
+<main>
 <h1>Final demo</h1>
-
-<p>The Pico listens to the music all the time. The louder it gets, the more of the 30 LEDs light up. The volume bar is green at lower levels, orange at higher levels and red near its maximum. When the program detects a sudden increase in sound, the entire strip briefly flashes purple. The display is intended to sit on a desk.</p>
-
-<p>When we played music near the microphone, we noticed that the number of LEDs illuminated changed with the volume of the song. We also saw the strip change colors when there was a sudden increase in sound. This showed that our code could take the microphone readings and use them to control the LED strip in real time.</p>
-
-<p>The display responds to sound intensity rather than recognizing individual notes or identifying the exact tempo of the song.</p>
-
-<figure><video src="media/final-demo.mp4" controls preload="metadata" width="600"></video><figcaption>Our RUN test: the bar responds to the music and flashes as the sound changes.</figcaption></figure>
-<figure><img src="media/display.jpg" alt="The light strip responding to sound in the assembled BeatBar prototype." width="430"><figcaption>The working prototype during the final test.</figcaption></figure>
-
+<p>In RUN mode, BeatBar lights up more LEDs as the music gets louder. The bar goes from green to orange and red, with purple flashes during sudden increases in sound.</p>
+<p>When we played music during our final test, the LED strip responded to changes in volume and flashed on louder sounds. It follows the sound level rather than the exact notes of the song.</p>
+<figure><video src="media/final-demo.mp4" controls preload="metadata" width="600"></video><figcaption>Our RUN test with music.</figcaption></figure>
+<figure><img src="media/display.jpg" alt="BeatBar prototype with its LEDs responding to sound." width="430"><figcaption>Our working prototype.</figcaption></figure>
+</main>
 </body>
 </html>
+

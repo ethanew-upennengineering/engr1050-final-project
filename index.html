@@ -1,29 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Music-Reactive LED Strip</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BeatBar: Music-Reactive LED Strip</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<p><a href="index.html">Overview</a> | <a href="components.html">Components</a> | <a href="demo.html">Final demo</a></p>
-
-<h1>Music-Reactive LED Strip</h1>
-
-<p>We built a desktop light display that listens to music through a microphone and uses a Raspberry Pi Pico to light up a 30-LED strip in time with it.</p>
-
+<nav><a href="index.html">Overview</a> | <a href="components.html">Components</a> | <a href="demo.html">Final demo</a></nav>
+<main>
+<h1>BeatBar: Music-Reactive LED Strip</h1>
+<p>ENGR 1050 Final Project | Ethan Ewiah and Frankie Barter</p>
 <ul>
-  <li><b>Goal:</b> light up more LEDs as the music gets louder, and flash purple whenever the sound suddenly jumps, like on a drum hit.</li>
-  <li><b>What we achieved:</b> We were able to build a display that reacts to the volume of music in real time. As the music gets louder, more LEDs light up, while sudden increases in volume cause the strip to flash purple. This allowed us to turn sound into something we could actually visualize.</li>
+<li><strong>Goal:</strong> We wanted to make an LED strip that reacts to music. As the music gets louder, more lights turn on, and a sudden increase in sound causes the strip to flash purple.</li>
+<li><strong>What we achieved:</strong> We got the microphone and LED strip working together through the Pico. The number of LEDs that lit up changed with the volume of the song, and the strip flashed when there was a sudden jump in sound.</li>
 </ul>
-
-<figure><img src="media/display.jpg" alt="BeatBar prototype with the LED strip lighting up in response to sound." width="470"><figcaption>BeatBar in action during our final test.</figcaption></figure>
-
-<p>Our <a href="code/code.py">CircuitPython code</a> includes the LED test, microphone test and the full BeatBar program.</p>
-
-<p><small>Group project with Frankie Barter. This copy is based on our <a href="https://github.com/fbarter/engr1050-final-project">team repository</a>. We used ChatGPT to help us understand the code, what each part does, and how to connect the components to the Pico. It also helped us troubleshoot the missing power and ground connections on the breadboard, plan the separate component tests, and refine the documentation and code comments.</small></p>
-
+<figure><img src="media/display.jpg" alt="Our working BeatBar prototype with the LED strip lit up." width="420"><figcaption>BeatBar during our final test.</figcaption></figure>
+<p><a href="code/code.py">Our CircuitPython code</a> includes the LED test, microphone test and final program.</p>
+<h2>Use of AI</h2>
+<p>We used ChatGPT to help us understand parts of the code that were new to us, troubleshoot our circuit and plan the tests. It also helped us learn how to use GitHub and put our project website together.</p>
+<p>Based on our <a href="https://github.com/fbarter/engr1050-final-project">team repository</a>.</p>
+</main>
 </body>
 </html>
+

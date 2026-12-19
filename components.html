@@ -1,69 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Music-Reactive LED Strip: Components</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BeatBar: Components</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<p><a href="index.html">Overview</a> | <a href="components.html">Components</a> | <a href="demo.html">Final demo</a></p>
-
+<nav><a href="index.html">Overview</a> | <a href="components.html">Components</a> | <a href="demo.html">Final demo</a></nav>
+<main>
 <h1>Components</h1>
-
-<h2>Raspberry Pi Pico running CircuitPython</h2>
-
-<p>The Pico runs our CircuitPython program, <code>code.py</code>. It reads the digital microphone, processes the sound and controls the LED strip through the Pixel Shifter. The program includes separate modes to test each component before running the full display.</p>
-
-<table>
-  <tr><th>Component connection</th><th>Pico GPIO</th></tr>
-  <tr><td>Pixel Shifter DAT</td><td>GP2</td></tr>
-  <tr><td>Microphone CLK (yellow)</td><td>GP3</td></tr>
-  <tr><td>Microphone DAT (blue)</td><td>GP4</td></tr>
-  <tr><td>Power and ground</td><td>Correct supply voltage for each device and common GND</td></tr>
-</table>
-
-<h2>Pixel Shifter</h2>
-<p>The Pixel Shifter connects the Pico data output to the LED strip. Its job is to provide the data signal at the appropriate logic voltage for the LEDs. This helped us understand the difference between the power connections and the wire that actually sends instructions to the strip.</p>
-
-<h2>What we learned about the wiring</h2>
-<p>One of the biggest problems we faced was that the positive power rail and negative ground rail on our breadboard were not connected to the Pico correctly. Even though we had connected the signal wires, the other components were not receiving power. We learned that a signal connection alone is not enough for a device to work: it also needs the correct supply voltage, a return path through ground, and a common reference for the signals. ChatGPT helped us trace the wiring and understand why the devices were not working. This was a useful reminder to check the power and ground connections before assuming there is a problem with the code.</p>
-
-<figure><img src="media/wiring.jpg" alt="The Pico, breadboard, microphone, Pixel Shifter and LED strip connected together." width="460"><figcaption>Our actual wiring setup after troubleshooting the power connections.</figcaption></figure>
-
-<h2>PDM digital microphone</h2>
-
-<p>The microphone uses PDM, which our program reads using <code>audiobusio.PDMIn</code>. We sample at 16,000 samples per second and process 256 readings at a time. To calculate the volume, we subtract the average from each sample and calculate its root mean square (RMS). Removing the average gives us a better measure of the actual changes in the sound signal.</p>
-
-<p>In <code>MIC</code> mode, the program prints the RMS readings so we can see how they change in a quiet room, with music and with clapping. The full program measures room noise for two seconds to set a cutoff before the display starts. In our microphone test we saw the readings settle around 50 to 58 RMS units during the quieter interval. We also recorded a spike of 512.8, followed by readings of 136.4 and 103.3 before the readings returned close to the baseline. This gave us evidence that the microphone could pick up changes in sound rather than just returning the same number.</p>
-
-<figure><img src="media/mic-plotter.png" alt="Thonny console showing a microphone RMS reading of 512.8 above the baseline." width="400"><figcaption>A frame from our MIC test, showing the measured RMS values.</figcaption></figure>
+<h2>Raspberry Pi Pico and Pixel Shifter</h2>
+<p>The Pico reads sound through the microphone and controls the LED strip using CircuitPython. The Pixel Shifter converts the Pico's data signal to the voltage needed by the LED strip.</p>
+<table><thead><tr><th>Connection</th><th>Pin on the Pico</th></tr></thead><tbody>
+<tr><td>Pixel Shifter DAT</td><td>GP2</td></tr>
+<tr><td>Microphone CLK (yellow)</td><td>GP3</td></tr>
+<tr><td>Microphone DAT (blue)</td><td>GP4</td></tr>
+<tr><td>Power and ground</td><td>Supply voltage for each component and common GND</td></tr>
+</tbody></table>
+<h2>Wiring</h2>
+<p>The biggest problem we faced was that the positive and negative rails on the breadboard weren't connected properly to the Pico. Even though we had connected the signal wires, the other devices weren't getting power. We learned to check the power and ground connections before assuming something was wrong with the code.</p>
+<figure><img src="media/wiring.jpg" alt="Our Pico, breadboard, microphone, Pixel Shifter and LED strip wiring." width="460"><figcaption>Our wiring setup.</figcaption></figure>
+<h2>PDM microphone</h2>
+<p>The microphone sends sound readings to the Pico. We use 256 samples at a time to calculate RMS, which gives us a number for how loud the sound is. The program also measures background noise for two seconds before starting the display.</p>
+<p>During our microphone test, the readings were around 50 to 58 when it was quieter and spiked to 512.8 before dropping back down. This showed that the microphone was responding to changes in volume.</p>
+<figure><img src="media/mic-plotter.png" alt="Recorded RMS values during the microphone test, including 512.8." width="400"><figcaption>Readings from our MIC test.</figcaption></figure>
 <video src="media/mic-test.mp4" controls preload="metadata" width="480"></video>
-
-<h2>30-LED NeoPixel strip</h2>
-
-<p>We use a strip of 30 RGB NeoPixels, which can each be controlled separately through one data signal. We use a brightness of 0.02 for our USB powered setup. The <code>LEDS</code> test mode cycles through red, green and blue, then moves a white light across the strip to check that every LED responds.</p>
-
-<p>Testing the strip separately helps us determine whether a problem is with the LEDs or with the microphone readings before combining them in the final program.</p>
-
-<p>In the LED test we were able to see the strip light up in different colors before combining it with the microphone.</p>
+<h2>LED strip</h2>
+<p>We used 30 NeoPixels that can be controlled individually. In LEDS mode, the strip cycles through red, green and blue, then moves a white light across the strip. We used a brightness setting of 0.02 for USB power.</p>
 <video src="media/strip-test.mp4" controls preload="metadata" width="560"></video>
-
-<h2>How we approached testing</h2>
-<p>Rather than trying to run the full program and hoping everything worked, we wanted to understand the behavior of each component separately. ChatGPT helped us come up with a testing system that we could use to check our progress. We started by isolating the LED strip to check the output, then used microphone readings in Thonny to understand the input. The last step was to bring the two together and see whether the display actually reacted to the music the way we intended.</p>
-<p>What made this helpful was that it gave us a way to narrow down the source of a problem. For instance, when the components were not receiving power, checking the breadboard connections was more productive than immediately changing the program. The experience taught us that building a working system requires understanding how the physical connections and the code interact.</p>
-
-<h2>The code</h2>
-<p>The full program has three modes. <code>LEDS</code> tests the strip, <code>MIC</code> prints the microphone readings, and <code>RUN</code> brings both together.</p>
+<h2>Our testing process</h2>
+<p>We tested the LEDs and microphone separately before putting them together. AI helped us come up with this testing system so we could figure out which part was causing a problem instead of changing everything at once.</p>
+<h2>Our code</h2>
 <ul>
-<li><code>rms()</code> and <code>read_volume()</code> measure sound intensity from microphone samples.</li>
-<li><code>calibrate()</code> measures the background noise and sets a noise cutoff so the bar does not respond to every small sound.</li>
-<li><code>SoundMeter.update()</code> smooths the volume readings, adapts to the loudest recent sound, and detects sudden increases in volume. A cooldown prevents the display from flashing too often.</li>
-<li><code>draw_bar()</code> turns the relative volume into the number of illuminated LEDs. The bar changes from green to orange to red as the volume increases. A detected onset flashes the whole strip purple.</li>
-<li><code>main()</code> initializes the hardware, runs the selected mode and updates the display. When the program stops, it releases the microphone and LEDs.</li>
+<li><code>rms()</code> and <code>read_volume()</code> calculate the sound level.</li>
+<li><code>calibrate()</code> measures background noise.</li>
+<li><code>SoundMeter.update()</code> smooths the readings and checks for sudden increases in volume.</li>
+<li><code>draw_bar()</code> lights up the LEDs based on the sound level and flashes purple on loud spikes.</li>
+<li><code>main()</code> runs the selected mode: LEDS, MIC or RUN.</li>
 </ul>
-<p>Full tested program: <a href="code/code.py">code.py</a>.</p>
-
+<p><a href="code/code.py">View our full code.</a></p>
+</main>
 </body>
 </html>
+
