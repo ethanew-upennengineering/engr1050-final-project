@@ -48,6 +48,10 @@
 
 <!-- <video src="media/strip-test.mp4" controls width="560"></video> -->
 
+<h2>How we approached testing</h2>
+<p>Rather than trying to run the full program and hoping everything worked, we wanted to understand the behavior of each component separately. ChatGPT helped us come up with a testing system that we could use to check our progress. We started by isolating the LED strip to check the output, then used microphone readings in Thonny to understand the input. The last step was to bring the two together and see whether the display actually reacted to the music the way we intended.</p>
+<p>What made this helpful was that it gave us a way to narrow down the source of a problem. For instance, when the components were not receiving power, checking the breadboard connections was more productive than immediately changing the program. The experience taught us that building a working system requires understanding how the physical connections and the code interact.</p>
+
 <h2>The code</h2>
 
 <p>The program has two classes, written like the <code>led</code> and <code>button</code> classes from the Pico lab: <code>mic</code> reads the sound level, and <code>ledstrip</code> lights up LEDs to match it. The main loop:</p>
