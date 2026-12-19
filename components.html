@@ -27,6 +27,9 @@
   <tr><td>Strip white (data)</td><td>GP15</td></tr>
 </table>
 
+<h2>What we learned about the wiring</h2>
+<p>One of the biggest problems we faced was that the positive power rail and negative ground rail on our breadboard were not connected to the Pico correctly. Even though we had connected the signal wires, the other components were not receiving power. We learned that a signal connection alone is not enough for a device to work: it also needs the correct supply voltage, a return path through ground, and a common reference for the signals. ChatGPT helped us trace the wiring and understand why the devices were not working. This was a useful reminder to check the power and ground connections before assuming there is a problem with the code.</p>
+
 <!-- <img src="media/wiring.jpg" alt="The Pico on a breadboard with the mic and strip wired up." width="400"> -->
 
 <h2>I2S MEMS microphone (Adafruit ICS-43434)</h2>
