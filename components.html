@@ -33,14 +33,15 @@
 
 <p>A tiny digital microphone that sends the sound wave to the Pico as numbers, 16,000 times a second. Our code takes 256 of them at a time and subtracts the smallest from the biggest. That gives the size of the sound wave: bigger means louder. To test it we ran <a href="code/test_mic.py">test_mic.py</a>, which prints that level in Thonny, and used it to pick our quiet and loud settings.</p>
 
-<!-- EDIT THIS: say what you saw, e.g. "It read about __ in a quiet room and jumped to __ when we clapped." -->
-<p>[Fill in: what the readings were in a quiet room and when you clapped.]</p>
+<p>The purpose of the microphone test is to establish a baseline when the room is quiet and see how much the readings increase with music and clapping. The quiet and loud values are used to set the sensitivity of the display, so the same background noise does not constantly activate the lights. Actual readings and the Thonny screenshot are pending.</p>
 
 <!-- <img src="media/mic-plotter.png" alt="Thonny plotter showing spikes when we clapped." width="400"> -->
 
 <h2>30-LED NeoPixel strip</h2>
 
 <p>A one-metre strip of 30 RGB LEDs. Each LED has its own tiny chip, so one data wire lets the Pico set every LED to any colour. We use dim colours (60 out of 255) so the strip can run from the Pico's USB power. To test it we ran <a href="code/test_strip.py">test_strip.py</a>, which lights the LEDs one by one and then turns the whole strip red, green and blue.</p>
+
+<p>Testing the strip separately helps us determine whether a problem is with the LEDs or with the microphone readings before combining them in the final program.</p>
 
 <!-- <video src="media/strip-test.mp4" controls width="560"></video> -->
 
@@ -56,6 +57,8 @@
     oldLevel = newLevel</code></pre>
 
 <p>Like the button class in the lab, it compares the new reading with the old one. If the sound jumps to more than 1.5 times the last reading, the strip switches to its next colour. Full code: <a href="code/code.py">code.py</a>.</p>
+
+<p>The overall process is to measure the sound, convert the reading into the number of LEDs to illuminate, and update the strip repeatedly. Comparing the current reading to the previous one also makes it possible to react to sudden changes in volume instead of just showing a constant light.</p>
 
 </body>
 </html>
