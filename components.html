@@ -30,15 +30,16 @@
 <h2>What we learned about the wiring</h2>
 <p>One of the biggest problems we faced was that the positive power rail and negative ground rail on our breadboard were not connected to the Pico correctly. Even though we had connected the signal wires, the other components were not receiving power. We learned that a signal connection alone is not enough for a device to work: it also needs the correct supply voltage, a return path through ground, and a common reference for the signals. ChatGPT helped us trace the wiring and understand why the devices were not working. This was a useful reminder to check the power and ground connections before assuming there is a problem with the code.</p>
 
-<!-- <img src="media/wiring.jpg" alt="The Pico on a breadboard with the mic and strip wired up." width="400"> -->
+<figure><img src="media/wiring.jpg" alt="The Pico, breadboard, microphone, Pixel Shifter and LED strip connected together." width="460"><figcaption>Our actual wiring setup after troubleshooting the power connections.</figcaption></figure>
 
 <h2>PDM digital microphone</h2>
 
 <p>The microphone uses PDM, which our program reads using <code>audiobusio.PDMIn</code>. We sample at 16,000 samples per second and process 256 readings at a time. To calculate the volume, we subtract the average from each sample and calculate its root mean square (RMS). Removing the average gives us a better measure of the actual changes in the sound signal.</p>
 
-<p>In <code>MIC</code> mode, the program prints the RMS readings so we can see how they change in a quiet room, with music and with clapping. The full program measures room noise for two seconds to set a cutoff before the display starts. Actual test readings and the console screenshot are pending.</p>
+<p>In <code>MIC</code> mode, the program prints the RMS readings so we can see how they change in a quiet room, with music and with clapping. The full program measures room noise for two seconds to set a cutoff before the display starts. In our microphone test we saw the readings settle around 50 to 58 RMS units during the quieter interval. We also recorded a spike of 512.8, followed by readings of 136.4 and 103.3 before the readings returned close to the baseline. This gave us evidence that the microphone could pick up changes in sound rather than just returning the same number.</p>
 
-<!-- <img src="media/mic-plotter.png" alt="Thonny plotter showing spikes when we clapped." width="400"> -->
+<figure><img src="media/mic-plotter.png" alt="Thonny console showing a microphone RMS reading of 512.8 above the baseline." width="400"><figcaption>A frame from our MIC test, showing the measured RMS values.</figcaption></figure>
+<video src="media/mic-test.mp4" controls preload="metadata" width="480"></video>
 
 <h2>30-LED NeoPixel strip</h2>
 
@@ -46,7 +47,8 @@
 
 <p>Testing the strip separately helps us determine whether a problem is with the LEDs or with the microphone readings before combining them in the final program.</p>
 
-<!-- <video src="media/strip-test.mp4" controls width="560"></video> -->
+<p>In the LED test we were able to see the strip light up in different colors before combining it with the microphone.</p>
+<video src="media/strip-test.mp4" controls preload="metadata" width="560"></video>
 
 <h2>How we approached testing</h2>
 <p>Rather than trying to run the full program and hoping everything worked, we wanted to understand the behavior of each component separately. ChatGPT helped us come up with a testing system that we could use to check our progress. We started by isolating the LED strip to check the output, then used microphone readings in Thonny to understand the input. The last step was to bring the two together and see whether the display actually reacted to the music the way we intended.</p>
